@@ -4,6 +4,8 @@ from database import get_db
 from products.schemas import ProductCreate, ProductsOut
 from products.crud import create_product, get_products, get_product
 
+from products.crud import create_product, get_products, get_product, delete_product
+
 from fastapi import APIRouter
 router = APIRouter(prefix='/products')
 
@@ -33,3 +35,14 @@ def read_one(product_id: int, db: Session = Depends(get_db)):
     if not product:
         raise HTTPException(status_code=404, detail="Product not found")
     return product
+
+
+
+
+@router.delete("/products/{product_id}")
+def delete(product_id: int, db: Session = Depends(get_db)):
+    product = delete_product(db, product_id)
+    if not product:
+        raise HTTPException(status_code=404, detail="Product not found")
+    return {"message": f"Product {product_id} deleted successfully"}
+

@@ -14,3 +14,12 @@ def get_products(db:Session):
 
 def get_product(db:Session, product_id: int):
     return db.query(Products).filter(Products.id == product_id).first()
+
+
+def delete_product(db: Session, product_id: int):
+    product = db.query(Products).filter(Products.id == product_id).first()
+    if not product:
+        return None
+    db.delete(product)
+    db.commit()
+    return product
